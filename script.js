@@ -203,7 +203,10 @@
       }
     };
 
-    projectSearch.addEventListener("input", applyFilter);
+    projectSearch.addEventListener("input", () => {
+      applyFilter();
+      window.dispatchEvent(new Event("resize")); // recalcula flechas y difuminados
+    });
   }
 
   /* ------------------------------------------------------------------ *
@@ -218,8 +221,12 @@
     const step = () => Math.max(track.clientWidth * 0.85, 280);
     const updateArrows = () => {
       const maxScroll = track.scrollWidth - track.clientWidth - 4;
-      if (prev) prev.disabled = track.scrollLeft <= 4;
-      if (next) next.disabled = track.scrollLeft >= maxScroll;
+      const canPrev = track.scrollLeft > 4;
+      const canNext = track.scrollLeft < maxScroll;
+      if (prev) prev.disabled = !canPrev;
+      if (next) next.disabled = !canNext;
+      scroller.classList.toggle("can-prev", canPrev);
+      scroller.classList.toggle("can-next", canNext);
     };
 
     const behavior = reduceMotion ? "auto" : "smooth";

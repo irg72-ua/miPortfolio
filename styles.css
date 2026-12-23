@@ -338,28 +338,39 @@ section[id] { scroll-margin-top: 84px; }
   display: flex; gap: 1.25rem;
   overflow-x: auto; overflow-y: hidden;
   scroll-snap-type: x proximity; scroll-behavior: smooth;
-  padding: .25rem .25rem 1.25rem;
+  padding: .25rem .25rem 1.5rem;
   margin: -.25rem -.25rem 0;
-  scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent;
+  scrollbar-width: none;               /* sin barra: se navega con flechas, rueda o deslizando */
 }
-.nf-track::-webkit-scrollbar { height: 6px; }
-.nf-track::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; }
+.nf-track::-webkit-scrollbar { display: none; }
+/* Difuminado en el borde que tiene más contenido, como pista de que la fila sigue */
+.nf-row-scroller.can-next .nf-track {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 72px), transparent);
+          mask-image: linear-gradient(to right, #000 calc(100% - 72px), transparent);
+}
+.nf-row-scroller.can-prev .nf-track {
+  -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 72px), transparent);
+          mask-image: linear-gradient(to left, #000 calc(100% - 72px), transparent);
+}
+.nf-row-scroller.can-prev.can-next .nf-track {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 72px, #000 calc(100% - 72px), transparent);
+          mask-image: linear-gradient(to right, transparent, #000 72px, #000 calc(100% - 72px), transparent);
+}
 
-/* Flechas: botón circular discreto, visible al pasar el ratón */
+/* Flechas: botón circular, visible siempre que haya más tarjetas hacia ese lado */
 .nf-arrow {
-  position: absolute; top: calc(50% - 1.25rem); z-index: 5;
+  position: absolute; top: calc(50% - 1.5rem); z-index: 5;
   display: grid; place-items: center;
-  width: 40px; height: 40px; padding: 0 0 3px;
+  width: 42px; height: 42px; padding: 0 0 3px;
   border: 1px solid var(--border-strong); border-radius: 50%;
   background: var(--card); color: var(--fg); box-shadow: var(--shadow-md);
   font-size: 1.5rem; line-height: 1; cursor: pointer;
-  opacity: 0; transition: opacity .2s ease, background-color .15s ease, color .15s ease;
+  transition: opacity .2s ease, background-color .15s ease, color .15s ease;
 }
-.nf-prev { left: -12px; }
-.nf-next { right: -12px; }
-.nf-row-scroller:hover .nf-arrow, .nf-arrow:focus-visible { opacity: 1; }
+.nf-prev { left: -14px; }
+.nf-next { right: -14px; }
 .nf-arrow:hover { background: var(--fg); color: var(--bg); border-color: var(--fg); }
-.nf-arrow:disabled { opacity: 0 !important; pointer-events: none; }
+.nf-arrow:disabled { opacity: 0; pointer-events: none; }
 @media (hover: none) { .nf-arrow { display: none; } }
 
 /* Tarjeta de proyecto */
