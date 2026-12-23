@@ -20,17 +20,19 @@
    * Tema claro/oscuro (persistente en localStorage)
    * ------------------------------------------------------------------ */
   const themeToggle = document.getElementById("themeToggle");
-  const prefersDark = window.matchMedia("(prefers-color-scheme: dark)");
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
 
-  const activeTheme = () =>
-    root.getAttribute("data-theme") || (prefersDark.matches ? "dark" : "light");
+  // Claro por defecto: el oscuro solo se activa si el usuario lo elige con el botón
+  const activeTheme = () => (root.getAttribute("data-theme") === "dark" ? "dark" : "light");
 
   const syncToggle = () => {
-    if (themeToggle) themeToggle.setAttribute("aria-pressed", String(activeTheme() === "dark"));
+    const dark = activeTheme() === "dark";
+    if (themeToggle) themeToggle.setAttribute("aria-pressed", String(dark));
+    if (themeMeta) themeMeta.setAttribute("content", dark ? "#0b0f19" : "#ffffff");
   };
 
+  syncToggle();
   if (themeToggle) {
-    syncToggle();
     themeToggle.addEventListener("click", () => {
       const next = activeTheme() === "dark" ? "light" : "dark";
       root.setAttribute("data-theme", next);
@@ -66,9 +68,9 @@
   const billboard = document.querySelector(".billboard");
   if (billboard && !reduceMotion) {
     billboard.style.opacity = "0";
-    billboard.style.transform = "translateY(20px)";
+    billboard.style.transform = "translateY(12px)";
     setTimeout(() => {
-      billboard.style.transition = "all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275)";
+      billboard.style.transition = "opacity 0.6s ease-out, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1)";
       billboard.style.opacity = "1";
       billboard.style.transform = "translateY(0)";
     }, 100);

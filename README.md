@@ -7,8 +7,8 @@ Estudiante de Ingeniería Informática + ADE (I²ADE) en la Universidad de Alica
 
 ## Características
 
-- 🎨 Diseño responsive con **modo claro/oscuro** (manual y según el sistema, recordado entre visitas).
-- ✨ Animaciones de entrada con `IntersectionObserver` y efectos 3D sutiles en las tarjetas.
+- 🎨 Diseño responsive, **claro por defecto** y con modo oscuro opcional (botón del header, recordado entre visitas).
+- ✨ Sistema de diseño sobrio (tokens CSS, Inter, un único color de acento) y animaciones de entrada sutiles con `IntersectionObserver`.
 - ♿ Accesibilidad: enlace de salto al contenido, `aria` en iconos, foco visible y respeto a `prefers-reduced-motion`.
 - 🔎 SEO: metadatos Open Graph/Twitter, `canonical` y datos estructurados JSON-LD (Schema.org).
 - 📨 Formulario de contacto funcional mediante [Formspree](https://formspree.io).
