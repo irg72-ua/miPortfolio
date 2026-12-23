@@ -1247,3 +1247,49 @@ section[id] {
   .nf-card { flex-basis: 80vw; max-width: 80vw; }
   .nf-search { min-width: 0; width: 100%; }
 }
+
+/* ------------------------------------------------------------------ *
+ * Stack técnico compacto (2026-12): una fila por categoría
+ * ------------------------------------------------------------------ */
+.stack-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+.stack-row {
+  padding: 1.1rem 1.2rem 1.2rem;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: rgba(var(--primary-rgb), .03);
+}
+.stack-row .skill-cat { margin: 0 0 .8rem; }
+.stack-row .skills {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+.stack-row .skills li {
+  padding: .4rem .8rem;
+  border-radius: 999px;
+  font-size: .88rem;
+  gap: .45rem;
+}
+.stack-row .skills li i { font-size: 1.1rem; }
+@media (max-width: 640px) {
+  .stack-row .skills { display: flex; }
+}
+
+/* Iconos SVG de la tarjeta "De un vistazo" */
+.about-facts .fact-ic {
+  width: 2.1rem; height: 2.1rem;
+  display: inline-grid; place-items: center;
+  border-radius: 10px;
+  background: rgba(var(--primary-rgb), .12);
+  color: var(--primary);
+}
+.about-facts .fact-ic svg { width: 1.1rem; height: 1.1rem; }
+
+.stat-item:nth-child(4) { animation-delay: 0.4s; }
+.timeline-item p a { color: var(--primary); font-weight: 600; }
